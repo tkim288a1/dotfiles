@@ -956,6 +956,8 @@ channel."
 
 (add-to-list 'org-src-lang-modes '("fortran" . f90))
 
+(setenv "LIBRARY_PATH" nil)
+
 ;; to use python3
 (setq org-babel-python-command "python3")
 
@@ -1029,7 +1031,7 @@ channel."
 (setq org-babel-octave-eoe-output "ans = org_babel_eoe")
 
 ;; ----------------------------------
-;; which-key
+;; Which-key
 ;; ----------------------------------
 (use-package which-key
   :ensure t
