@@ -1,5 +1,4 @@
-;; -*- lexical-binding: t; -*-
-
+;;; -*- lexical-binding: t; -*-
 ;; https://iqss.github.io/IQSS.emacs/init.html
 ;; https://github.com/james-stoup/org-mode-better-defaults
 
@@ -22,6 +21,14 @@
   (exec-path-from-shell-initialize)
   ;; Optionally, specify variables to import
   (exec-path-from-shell-copy-envs '("PATH" "MANPATH")))
+
+
+;; Avoid redundant GCC library paths during compilation.
+;; Prevent duplicate -rpath warnings from Homebrew gfortran.
+;; LIBRARY_PATH is unnecessary for the current Org Babel workflow.
+;; 2026-11-21
+(setenv "LIBRARY_PATH" nil)
+
 
 ;; start the initial frame maximized
 (add-to-list 'initial-frame-alist '(fullscreen . maximized))
@@ -478,6 +485,9 @@ Usable with `vertico' for theme selection."
       scroll-conservatively 100000
       scroll-preserve-screen-position 1)
 
+
+;; dired options
+(setq dired-listing-switches "-alh")
 
 ;; dired sidebar
 (defun tk-dired-jump-sidebar ()
@@ -954,6 +964,7 @@ channel."
    (fortran . t)
    (python . t)
    (shell . t)
+   (dot . t)
    ))
 
 (add-to-list 'org-src-lang-modes '("fortran" . f90))
@@ -1013,8 +1024,9 @@ channel."
 (setq matlab-indent-function-body 'MathWorks-Standard)
 
 ;; org babel for matlab: https://emacs.stackexchange.com/questions/57695/org-babels-matlab-session-output-is-malformed
-(add-to-list 'load-path (expand-file-name "lisp" user-emacs-directory))
-(require 'ob-octave-fix nil t)
+;; No longer needed. Removed on 11/26/2026
+;; (add-to-list 'load-path (expand-file-name "lisp" user-emacs-directory))
+;; (require 'ob-octave-fix nil t)
 
 ;; setup matlab for org babel
 (setq org-babel-default-header-args:matlab
