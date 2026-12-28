@@ -1,6 +1,7 @@
 # .local: Ignore everything except for .local/bin
 .local/share/
 .local/state/
+.local/bin/python*
 
 *_bak
 .config/iterm2/AppSupport

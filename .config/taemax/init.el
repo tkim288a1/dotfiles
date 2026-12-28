@@ -1,3 +1,5 @@
+;; -*- lexical-binding: t; -*-
+
 ;; https://iqss.github.io/IQSS.emacs/init.html
 ;; https://github.com/james-stoup/org-mode-better-defaults
 
