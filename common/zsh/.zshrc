@@ -3,7 +3,7 @@
 # Raw file:  curl -L git.io/sensible-zshrc
 
 # Keep the existing history file and share entries across sessions.
-HISTFILE=~/.history-zsh
+HISTFILE=~/.zsh_history
 HISTSIZE=10000
 SAVEHIST=10000
 setopt append_history bang_hist extended_history share_history
