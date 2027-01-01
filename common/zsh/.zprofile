@@ -1,17 +1,37 @@
-# add brew to path
-eval "$(/opt/homebrew/bin/brew shellenv)"
+# ~/.zprofile
+# Portable login environment
 
-# matlab to use AF
-export BLAS_VERSION=libmwAF_BLAS_ilp64.dylib
+# -------------------------------------------------------------------
+# Platform-specific environment
+# -------------------------------------------------------------------
 
-alias matlab="/Applications/MATLAB_R2024a.app/bin/matlab"
+case "$OSTYPE" in
+    darwin*)
+        [[ -r "$HOME/.config/zsh/macos-profile.zsh" ]] &&
+            source "$HOME/.config/zsh/macos-profile.zsh"
+        ;;
+    linux*)
+        [[ -r "$HOME/.config/zsh/linux-profile.zsh" ]] &&
+            source "$HOME/.config/zsh/linux-profile.zsh"
+        ;;
+esac
 
-# user scripts
-export PATH="$PATH:$(du "$HOME/.local/bin" | cut -f2 | tr '\n' ':' | sed 's/:*$//')"
+# -------------------------------------------------------------------
+# Personal executables
+# -------------------------------------------------------------------
 
-# for proper fortran compilation
-export SDKROOT=$(xcrun --sdk macosx --show-sdk-path)
-export LIBRARY_PATH="$LIBRARY_PATH:$SDKROOT/usr/lib"
+typeset -U path
 
-# docker
-export DOCKER_HOST=unix://${HOME}/.colima/default/docker.sock
+if [[ -d "$HOME/.local/bin" ]]; then
+    path+=("$HOME/.local/bin")
+fi
+
+export PATH
+
+# -------------------------------------------------------------------
+# Machine-local overrides
+# -------------------------------------------------------------------
+
+if [[ -r "$HOME/.config/zsh/local-profile.zsh" ]]; then
+    source "$HOME/.config/zsh/local-profile.zsh"
+fi
