@@ -4,8 +4,6 @@
 .local/bin/python*
 
 *_bak
-.config/iterm2/AppSupport
-.config/iterm2/sockets/
 
 /macos/karabiner/.config/karabiner/*
 !/macos/karabiner/.config/karabiner/karabiner.json
