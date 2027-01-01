@@ -22,9 +22,6 @@ map i recolor
 map p print
 
 # Include theme config file below
-include ../base16/zathura/base16-tk-nord.config
-# include ../base16/zathura/base16-nord.config
-# include ../base16/zathura/base16-dracula.config
 
 set recolor "false"             # start light
 
