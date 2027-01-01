@@ -1,16 +1,26 @@
 format = """
-[   ](bg:#a3aed2 fg:#090c0c)\
-[](bg:#769ff0 fg:#a3aed2)\
+$env_var\
 $directory\
 [](fg:#769ff0 bg:#394260)\
 $git_branch\
 $git_status\
-[](fg:#394260 bg:#212736)\
-$conda\
-[](fg:#212736 bg:#1d2230)\
+[](fg:#394260 bg:#1d2230)\
 $time\
 [ ](fg:#1d2230)\
 \n$character"""
+
+# Zsh sets exactly one of these per session.
+[env_var.TK_LAVENDER]
+format = '[ $env_value ](bg:#c4b5fd fg:#090c0c)[](bg:#769ff0 fg:#c4b5fd)'
+
+[env_var.TK_GREEN]
+format = '[ $env_value ](bg:#a6e3b0 fg:#090c0c)[](bg:#769ff0 fg:#a6e3b0)'
+
+[env_var.TK_AMBER]
+format = '[ $env_value ](bg:#f7c477 fg:#090c0c)[](bg:#769ff0 fg:#f7c477)'
+
+[env_var.TK_NEUTRAL]
+format = '[ $env_value ](bg:#c0c8d8 fg:#090c0c)[](bg:#769ff0 fg:#c0c8d8)'
 
 [directory]
 style = "fg:#e3e5e5 bg:#769ff0"
@@ -32,11 +42,6 @@ format = '[[ $symbol $branch ](fg:#769ff0 bg:#394260)]($style)'
 [git_status]
 style = "bg:#394260"
 format = '[[($all_status$ahead_behind )](fg:#769ff0 bg:#394260)]($style)'
-
-[conda]
-symbol = "🅒🐍"
-style = "bg:#394260"
-format = '[[ $symbol $environment ](dimmed green)]($style)'
 
 [time]
 disabled = false
